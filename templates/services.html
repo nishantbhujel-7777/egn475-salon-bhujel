@@ -5,6 +5,32 @@
 
 {% block content %}
 
+<style>
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .duration-badge {
+        display: inline-block;
+        background-color: #e0f2fe;
+        color: #075985;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1.05rem;
+    }
+
+    .service-duration {
+        margin-top: 8px;
+    }
+
+    .service-card footer {
+        margin-top: auto;
+    }
+</style>
+
 <h1>Our Salon Services</h1>
 
 <p>
@@ -16,7 +42,7 @@
 
     {% for service in services %}
 
-    <article>
+    <article class="service-card">
 
         <h3>{{ service.name }}</h3>
 
@@ -25,10 +51,14 @@
             ${{ "%.2f"|format(service.price_cents / 100) }}
         </p>
 
-        <p>
-            <strong>Duration:</strong>
-            {{ service.duration_minutes }} minutes
-        </p>
+        <div class="service-duration">
+            <strong>Service Duration:</strong>
+            <p>
+                <span class="duration-badge">
+                    {{ service.duration_minutes }} minutes
+                </span>
+            </p>
+        </div>
 
         <footer>
             <a href="{{ url_for('service_detail', service_id=service.id) }}">
