@@ -5,51 +5,127 @@
 
 {% block content %}
 
+<style>
+    .calendar-intro {
+        margin-bottom: 20px;
+    }
+
+    .calendar-summary {
+        background-color: #e0f2fe;
+        color: #075985;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .calendar-table th {
+        white-space: nowrap;
+    }
+
+    .calendar-table td {
+        vertical-align: middle;
+    }
+</style>
+
 <h1>Staff Appointment Calendar</h1>
 
-<p>
-    View scheduled customer appointments and their current status.
+<p class="calendar-intro">
+    View scheduled appointments and manage their status.
 </p>
 
-<article>
-    <h2>Upcoming Appointments</h2>
+{% if appointments %}
 
-    {% if appointments %}
+<p class="calendar-summary">
+    Total appointments: {{ appointments|length }}
+    | Displayed from earliest to latest
+</p>
 
-    <figure>
-        <table>
-            <thead>
-                <tr>
-                    <th>Client</th>
-                    <th>Service</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Staff</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+<h2>Appointment Schedule</h2>
 
-            <tbody>
-                {% for appointment in appointments %}
-                <tr>
-                    <td>{{ appointment.client }}</td>
-                    <td>{{ appointment.service }}</td>
-                    <td>{{ appointment.date }}</td>
-                    <td>{{ appointment.time }}</td>
-                    <td>{{ appointment.staff }}</td>
-                    <td>{{ appointment.status }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </figure>
+<figure>
+    <table class="calendar-table">
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-    {% else %}
+        <tbody>
 
-    <p>No appointments are currently scheduled.</p>
+            {% for appointment in appointments|sort(attribute='time')|sort(attribute='date') %}
 
-    {% endif %}
-</article>
+            <tr>
+                <td>{{ appointment['id'] }}</td>
+                <td>{{ appointment['client_name'] }}</td>
+                <td>{{ appointment['service_name'] }}</td>
+                <td>{{ appointment['date'] }}</td>
+                <td>{{ appointment['time'] }}</td>
+
+                <td>
+                    <mark>{{ appointment['status']|capitalize }}</mark>
+                </td>
+
+                <td>
+
+                    {% if appointment['status'] == 'pending' %}
+
+                    <form method="POST"
+                          action="{{ url_for('update_appointment_status', appointment_id=appointment['id']) }}">
+
+                        <input type="hidden" name="new_status" value="confirmed">
+                        <button type="submit">Confirm</button>
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('update_appointment_status', appointment_id=appointment['id']) }}">
+
+                        <input type="hidden" name="new_status" value="canceled">
+                        <button type="submit" class="secondary">Cancel</button>
+                    </form>
+
+                    {% elif appointment['status'] == 'confirmed' %}
+
+                    <form method="POST"
+                          action="{{ url_for('update_appointment_status', appointment_id=appointment['id']) }}">
+
+                        <input type="hidden" name="new_status" value="completed">
+                        <button type="submit">Mark Completed</button>
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('update_appointment_status', appointment_id=appointment['id']) }}">
+
+                        <input type="hidden" name="new_status" value="canceled">
+                        <button type="submit" class="secondary">Cancel</button>
+                    </form>
+
+                    {% else %}
+
+                    <small>No further actions available.</small>
+
+                    {% endif %}
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+</figure>
+
+{% else %}
+
+<p>No appointments are currently scheduled.</p>
+
+{% endif %}
 
 <p>
     <a href="{{ url_for('appointments') }}">
