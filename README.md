@@ -1,62 +1,105 @@
+# Bella Vista Salon – Appointment Booker
 
-# Bella Vista Salon Appointment System
+A web-based salon appointment booking application built using Python, Flask, SQLite, HTML, and Pico CSS.
 
-## Project Description
+## Live Website
 
-Bella Vista Salon is a Flask web application prototype for a salon appointment system. Customers can view salon services, review service details, and access an appointment booking page. Staff can view the appointment calendar, while administrators can review available salon services.
+https://nis7777.pythonanywhere.com
 
-## Technologies Used
+## GitHub Repository
 
-- Python
-- Flask
-- HTML
-- Jinja2
-- Pico CSS
-- Visual Studio Code
+https://github.com/nishantbhujel-7777/egn475-salon-bhujel
 
-## Project Pages
+## Project Option
 
-| Page | Route |
-|---|---|
-| Home | `/` |
-| Services | `/services` |
-| Service Details | `/services/1` |
-| Book Appointment | `/book` |
-| Staff Calendar | `/calendar` |
-| My Appointments | `/appointments` |
-| Services Administration | `/services-admin` |
+**Option B – Appointment Booker**
 
-## Installation and Setup
+### Target Users
+- Salon clients who want to book appointments online.
+- Salon staff who manage salon services and appointments.
 
-1. Clone or download the project.
-2. Open the project folder in Visual Studio Code.
-3. Create and activate a virtual environment:
+## Features
 
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
+- Client registration and login.
+- Staff login with role-based access.
+- Secure password hashing.
+- View available salon services.
+- Book salon appointments.
+- View personal appointments.
+- Staff appointment calendar.
+- Confirm and cancel appointments.
+- Manage salon services.
+- Input validation and error handling.
 
-4. Install the required packages:
+## Screenshots
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+Add these screenshots to this section:
 
-5. Start the Flask application:
+1. Salon Services page.
+2. Appointment Booking form.
+3. My Appointments page.
+4. Staff Calendar showing confirmed appointments.
 
-   ```powershell
-   python -m flask --app app run --debug
-   ```
+## How to Run Locally
 
-6. Open the following address in your browser:
+### 1. Clone the repository
 
-   http://127.0.0.1:5000
+```bash
+git clone https://github.com/nishantbhujel-7777/egn475-salon-bhujel.git
+cd egn475-salon-bhujel
+```
 
-## Current Limitations
+### 2. Create a virtual environment
 
-This is a prototype using sample appointment and service data. Appointment submissions, database storage, and service editing are not implemented yet.
+```bash
+python -m venv .venv
+```
 
-## Author
+### 3. Activate the environment on Windows
 
-Student Project - EGN 475
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Initialize the database
+
+```bash
+flask --app app init-db
+```
+
+### 6. Run the application
+
+```bash
+flask --app app run
+```
+
+Open http://127.0.0.1:5000 in your browser.
+
+## Demo Accounts
+
+### Staff Account
+- Username: staff
+- Password: SalonStaff123!
+
+### Client Account
+Register a new client account using the registration page.
+
+These are test credentials only.
+
+## Use of GitHub Copilot
+
+GitHub Copilot was used for code suggestions, debugging assistance, test development, and documentation. Suggested changes were reviewed and tested before being used.
+
+## Known Limitations and Future Improvements
+
+- Automatic appointment availability checking could be improved.
+- Email appointment confirmations are not implemented.
+- Password reset functionality could be added.
+- More mobile interface improvements could be made.
+- Additional automated tests and security improvements could be added.
