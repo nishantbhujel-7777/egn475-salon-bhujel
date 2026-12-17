@@ -7,63 +7,80 @@
 
 <h1>Services Administration</h1>
 
-<p>
-    Manage and review the salon services offered to customers.
-</p>
-
-<article>
-    <h2>Current Salon Services</h2>
-
-    {% if services %}
-
-    <figure>
-        <table>
-            <thead>
-                <tr>
-                    <th>Service ID</th>
-                    <th>Service Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Duration</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for service in services %}
-                <tr>
-                    <td>{{ service.id }}</td>
-                    <td>{{ service.name }}</td>
-                    <td>{{ service.category }}</td>
-                    <td>
-                        ${{ "%.2f"|format(service.price_cents / 100) }}
-                    </td>
-                    <td>{{ service.duration }} minutes</td>
-                    <td>{{ service.description }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </figure>
-
-    {% else %}
-
-    <p>No salon services are currently available.</p>
-
-    {% endif %}
-</article>
+<p>Manage the services offered by Bella Vista Salon.</p>
 
 <p>
-    <a href="{{ url_for('services') }}">
-        Return to Customer Services
+    <a href="{{ url_for('new_service') }}" role="button">
+        Add New Service
     </a>
 </p>
 
+{% if services %}
+
+<figure>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Service Name</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for service in services %}
+            <tr>
+                <td>{{ service['id'] }}</td>
+                <td>{{ service['name'] }}</td>
+                <td>${{ "%.2f"|format(service['price_cents'] / 100) }}</td>
+                <td>{{ service['duration_minutes'] }} minutes</td>
+
+                <td>
+                    {% if service['active'] == 1 %}
+                        Available
+                    {% else %}
+                        Unavailable
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if service['active'] == 1 %}
+
+                    <a href="{{ url_for('edit_service', service_id=service['id']) }}">
+                        Edit
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_service', service_id=service['id']) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this service?');"
+                    >
+                        <button type="submit" class="secondary">
+                            Delete
+                        </button>
+                    </form>
+
+                    {% else %}
+                        No actions available
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</figure>
+
+{% else %}
+
+<p>No salon services are currently available.</p>
+
+{% endif %}
+
 <p>
-    <small>
-        Prototype only: Adding, editing, and deleting services
-        will be implemented in a future version.
-    </small>
+    <a href="{{ url_for('services') }}">Return to Customer Services</a>
 </p>
 
 {% endblock %}

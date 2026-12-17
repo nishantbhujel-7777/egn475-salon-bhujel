@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Bella Vista Salon{% endblock %}
+
+{% block content %}
+
+<h1>Create a Client Account</h1>
+
+<form method="post">
+
+    <label for="username">Username</label>
+    <input
+        id="username"
+        name="username"
+        type="text"
+        maxlength="50"
+        required
+    >
+
+    <label for="password">
+        Password (at least 8 characters)
+    </label>
+
+    <input
+        id="password"
+        name="password"
+        type="password"
+        minlength="8"
+        required
+    >
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a href="{{ url_for('login') }}">Log in</a>.
+</p>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Bella Vista Salon{% endblock %}
+
+{% block content %}
+
+<h1>404 - Page Not Found</h1>
+
+<p>
+    The page or record you requested could not be found.
+</p>
+
+<p>
+    <a href="{{ url_for('home') }}">
+        Return to the home page
+    </a>
+</p>
+
+{% endblock %}

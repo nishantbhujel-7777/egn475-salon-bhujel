@@ -7,24 +7,44 @@
 
 <h1>Book an Appointment</h1>
 
-<p>
-    Select your preferred service, date, and appointment time.
-</p>
+<p>Select your preferred service, date, and appointment time.</p>
 
-<form action="#" method="get">
+{% if errors %}
+<article>
+    <strong>Please correct the following errors:</strong>
+    <ul>
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+</article>
+{% endif %}
+
+<form action="{{ url_for('book') }}" method="POST">
+
+    <label for="client_name">Your Name</label>
+    <input
+        type="text"
+        id="client_name"
+        name="client_name"
+        value="{{ client_name }}"
+        maxlength="100"
+        required
+    >
 
     <label for="service">Choose a Service</label>
-
     <select id="service" name="service_id" required>
         <option value="">Select a service</option>
 
         {% for service in services %}
-        <option value="{{ service.id }}">
+        <option
+            value="{{ service.id }}"
+            {% if service_id|string == service.id|string %}selected{% endif %}
+        >
             {{ service.name }} -
             ${{ "%.2f"|format(service.price_cents / 100) }}
         </option>
         {% endfor %}
-
     </select>
 
     <label for="date">Choose Appointment Date</label>
@@ -32,47 +52,33 @@
         type="date"
         id="date"
         name="date"
+        value="{{ appointment_date }}"
         required
     >
 
     <label for="time">Choose Appointment Time</label>
-
     <select id="time" name="time" required>
         <option value="">Select a time</option>
-        <option value="09:00">09:00 AM</option>
-        <option value="10:00">10:00 AM</option>
-        <option value="11:00">11:00 AM</option>
-        <option value="12:00">12:00 PM</option>
-        <option value="13:00">01:00 PM</option>
-        <option value="14:00">02:00 PM</option>
-        <option value="15:00">03:00 PM</option>
-        <option value="16:00">04:00 PM</option>
+
+        {% for time in [
+            "09:00", "10:00", "11:00", "12:00",
+            "13:00", "14:00", "15:00", "16:00"
+        ] %}
+        <option
+            value="{{ time }}"
+            {% if appointment_time == time %}selected{% endif %}
+        >
+            {{ time }}
+        </option>
+        {% endfor %}
     </select>
 
-    <label for="staff">Preferred Staff Member</label>
-
-    <select id="staff" name="staff">
-        <option value="">Any available staff</option>
-        <option value="Maria">Maria</option>
-        <option value="Jessica">Jessica</option>
-    </select>
-
-    <button type="submit" disabled>
-        Confirm Appointment (Coming in Week 4)
-    </button>
+    <button type="submit">Submit Appointment</button>
 
 </form>
 
 <p>
-    <a href="{{ url_for('services') }}">
-        Back to Services
-    </a>
-</p>
-
-<p>
-    <small>
-        Prototype only: Appointment information is not saved.
-    </small>
+    <a href="{{ url_for('services') }}">Back to Services</a>
 </p>
 
 {% endblock %}
